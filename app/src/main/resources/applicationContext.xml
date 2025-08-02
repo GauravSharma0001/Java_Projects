@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean name="UserConfigBean" class="org.example.app.bean.UserConfig">
+        <property name="name" value="Gaurav Sharma"/>
+        <property name="className" value="ExampleClassName"/>
+    </bean>
+
+    <bean name = "UserServiceBean" class="org.example.app.service.UserService">
+        <constructor-arg ref="UserConfigBean"/>
+    </bean>
+
+    <bean name="orderServiceBean" class="org.example.app.service.OrderService" factory-method="getInstance">
+        <constructor-arg ref="UserConfigBean"/>
+        <constructor-arg ref="UserServiceBean"/>
+    </bean>
+
+</beans>
